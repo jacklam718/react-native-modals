@@ -67,5 +67,6 @@
     "modulePathIgnorePatterns": [
       "modals-example/node_modules"
     ]
-  }
+  },
+  "packageManager": "yarn@4.9.2"
 }

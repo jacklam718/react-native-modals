@@ -1,22 +1,22 @@
 
 // @flow
 
-import React, { Fragment, Component } from 'react';
+import React, { Component, Fragment } from 'react';
 import {
-  View,
-  StyleSheet,
   Animated,
   Dimensions,
   BackAndroid as RNBackAndroid,
   BackHandler as RNBackHandler,
+  StyleSheet,
+  View,
 } from 'react-native';
 
-import DraggableView from './DraggableView';
-import ModalContext from './ModalContext';
-import Backdrop from './Backdrop';
-import type { ModalProps } from '../type';
 import Animation from '../animations/Animation';
 import FadeAnimation from '../animations/FadeAnimation';
+import type { ModalProps } from '../type';
+import Backdrop from './Backdrop';
+import DraggableView from './DraggableView';
+import ModalContext from './ModalContext';
 
 const BackHandler = RNBackHandler || RNBackAndroid;
 
@@ -108,7 +108,7 @@ class BaseModal extends Component<ModalProps, State> {
     if (this.props.visible) {
       this.show();
     }
-    BackHandler.addEventListener(HARDWARE_BACK_PRESS_EVENT, this.onHardwareBackPress);
+    this.backHandler = BackHandler.addEventListener(HARDWARE_BACK_PRESS_EVENT, this.onHardwareBackPress);
   }
 
   componentDidUpdate(prevProps: ModalProps) {
@@ -122,7 +122,7 @@ class BaseModal extends Component<ModalProps, State> {
   }
 
   componentWillUnmount() {
-    BackHandler.removeEventListener(HARDWARE_BACK_PRESS_EVENT, this.onHardwareBackPress);
+   this.backHandler.remove();
   }
 
   onHardwareBackPress = (): boolean => this.props.onHardwareBackPress();
